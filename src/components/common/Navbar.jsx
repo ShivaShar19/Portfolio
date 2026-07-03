@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { FaMoon } from "react-icons/fa";
+import { FaMoon, FaBars, FaTimes } from "react-icons/fa";
 
 const links = [
   { name: "Home", path: "/" },
@@ -11,6 +12,8 @@ const links = [
 ];
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 border-b border-blue-900/30 bg-[#050B18]/90 backdrop-blur-lg">
 
@@ -24,18 +27,16 @@ function Navbar() {
           SS
         </NavLink>
 
-        {/* Nav Links */}
-        <nav className="hidden gap-8 md:flex">
+        {/* Desktop Menu */}
+        <nav className="hidden md:flex gap-8">
           {links.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
               className={({ isActive }) =>
-                `text-sm transition duration-300 ${
-                  isActive
-                    ? "text-blue-400"
-                    : "text-gray-300 hover:text-white"
-                }`
+                isActive
+                  ? "text-blue-400"
+                  : "text-gray-300 hover:text-white"
               }
             >
               {link.name}
@@ -43,13 +44,46 @@ function Navbar() {
           ))}
         </nav>
 
-        {/* Theme Icon */}
-        <button className="text-white transition hover:text-blue-400">
-          <FaMoon />
-        </button>
+        {/* Right Side */}
+        <div className="flex items-center gap-4">
+
+          <button className="hidden md:block text-white">
+            <FaMoon />
+          </button>
+
+          <button
+            className="text-white md:hidden"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+
+        </div>
 
       </div>
 
+      {/* Mobile Menu */}
+
+      {menuOpen && (
+        <div className="border-t border-gray-800 bg-[#050B18] md:hidden">
+
+          <nav className="flex flex-col p-4">
+
+            {links.map((link) => (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                onClick={() => setMenuOpen(false)}
+                className="py-3 text-gray-300 hover:text-blue-400"
+              >
+                {link.name}
+              </NavLink>
+            ))}
+
+          </nav>
+
+        </div>
+      )}
     </header>
   );
 }
