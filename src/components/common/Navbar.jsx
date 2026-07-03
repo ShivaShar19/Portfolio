@@ -24,7 +24,7 @@ function Navbar() {
           to="/"
           className="text-3xl font-bold tracking-wider text-blue-500"
         >
-          SS
+          SHIVAM
         </NavLink>
 
         {/* Desktop Menu */}
