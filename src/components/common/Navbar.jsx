@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { FaMoon, FaBars, FaTimes } from "react-icons/fa";
+import {
+  FaBars,
+  FaTimes,
+  FaMoon,
+  FaSun,
+} from "react-icons/fa";
 
 const links = [
   { name: "Home", path: "/" },
@@ -11,32 +16,41 @@ const links = [
   { name: "Contact", path: "/contact" },
 ];
 
-function Navbar() {
+function Navbar({ darkMode, setDarkMode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-blue-900/30 bg-[#050B18]/90 backdrop-blur-lg">
-
+    <header
+      className={`sticky top-0 z-50 border-b backdrop-blur-lg ${
+        darkMode
+          ? "border-gray-800 bg-[#030712]/90"
+          : "border-gray-200 bg-white/90"
+      }`}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {/* Logo */}
         <NavLink
           to="/"
-          className="text-3xl font-bold tracking-wider text-blue-500"
+          className="text-2xl font-bold text-blue-500"
         >
-          SHIVAM
+          Shivam<span>.</span>
         </NavLink>
 
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex gap-8">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
               className={({ isActive }) =>
-                isActive
-                  ? "text-blue-400"
-                  : "text-gray-300 hover:text-white"
+                `transition duration-300 ${
+                  isActive
+                    ? "text-blue-500"
+                    : darkMode
+                    ? "text-gray-300 hover:text-white"
+                    : "text-gray-700 hover:text-black"
+                }`
               }
             >
               {link.name}
@@ -45,15 +59,24 @@ function Navbar() {
         </nav>
 
         {/* Right Side */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
 
-          <button className="hidden md:block text-white">
-            <FaMoon />
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className={`rounded-full border p-2 transition ${
+              darkMode
+                ? "border-gray-700 hover:border-blue-500"
+                : "border-gray-300 hover:border-blue-500"
+            }`}
+          >
+            {darkMode ? <FaSun /> : <FaMoon />}
           </button>
 
+          {/* Mobile Menu Button */}
           <button
-            className="text-white md:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
+            className="text-xl md:hidden"
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
           </button>
@@ -63,25 +86,36 @@ function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-
       {menuOpen && (
-        <div className="border-t border-gray-800 bg-[#050B18] md:hidden">
-
-          <nav className="flex flex-col p-4">
+        <div
+          className={`border-t md:hidden ${
+            darkMode
+              ? "border-gray-800 bg-[#030712]"
+              : "border-gray-200 bg-white"
+          }`}
+        >
+          <nav className="flex flex-col px-6 py-4">
 
             {links.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 text-gray-300 hover:text-blue-400"
+                className={({ isActive }) =>
+                  `py-3 transition ${
+                    isActive
+                      ? "text-blue-500"
+                      : darkMode
+                      ? "text-gray-300 hover:text-white"
+                      : "text-gray-700 hover:text-black"
+                  }`
+                }
               >
                 {link.name}
               </NavLink>
             ))}
 
           </nav>
-
         </div>
       )}
     </header>

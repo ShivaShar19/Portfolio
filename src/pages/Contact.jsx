@@ -66,7 +66,7 @@ function Contact() {
                 <div>
                   <h3 className="font-semibold">Location</h3>
                   <p className="text-gray-400">
-                    Ranchi, Jharkhand, India
+                    Bangalore, Karnataka, India
                   </p>
                 </div>
               </div>
