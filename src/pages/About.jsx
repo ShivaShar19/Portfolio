@@ -49,7 +49,7 @@ function About() {
                   Location
                 </h3>
                 <p className="text-gray-400">
-                  Ranchi, Jharkhand
+                  Bangalore, Karnataka, India
                 </p>
               </div>
 
